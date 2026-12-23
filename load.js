@@ -1,3 +1,20 @@
+// Keep upright: iPhones ignore a web app's request to stay vertical, so when the phone turns, the app turns back.
+(() => {
+  const E = document.documentElement, probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
+  let last = null;
+  const turn = () => {
+    const w = innerWidth, h = innerHeight, side = w > h && Math.min(w, h) <= 520 && matchMedia('(pointer: coarse)').matches;
+    if (side) {
+      const a = typeof window.orientation === 'number' ? window.orientation : (screen.orientation || {}).angle || 90;
+      E.dataset.turn = a === -90 || a === 270 ? 'r' : 'l'; E.style.setProperty('--pw', h + 'px'); E.style.setProperty('--ph', w + 'px'); E.style.setProperty('--vh', w / 100 + 'px');
+      let k = last; try { k = k || JSON.parse(localStorage.getItem('subledger.insets')); } catch (e) {} if (k) { E.style.setProperty('--sat', k[0] + 'px'); E.style.setProperty('--sab', k[1] + 'px'); }
+    } else {
+      delete E.dataset.turn; ['--pw', '--ph', '--vh', '--sat', '--sab'].forEach((p) => E.style.removeProperty(p));
+      if (h > w && document.body) { document.body.appendChild(probe); const c = getComputedStyle(probe); last = [parseFloat(c.paddingTop) || 0, parseFloat(c.paddingBottom) || 0]; probe.remove(); try { localStorage.setItem('subledger.insets', JSON.stringify(last)); } catch (e) {} }
+    }
+  };
+  turn(); addEventListener('resize', turn); addEventListener('orientationchange', () => { turn(); setTimeout(turn, 120); setTimeout(turn, 400); });
+})();
 (() => {
   const $ = (id) => document.getElementById(id), D = document.body.dataset, enc = new TextEncoder();
   const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
