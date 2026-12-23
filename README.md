@@ -1,4 +1,4 @@
-# Subledger
+# In Transit
 
 A personal study app that installs to a phone's Home Screen and works offline.
 
