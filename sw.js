@@ -1,5 +1,5 @@
 // Everything the app needs is kept on the phone. A new version downloads quietly and takes over the next time the app is opened.
-const NAME = 'subledger-3205258361', FILES = ["./","load.js","manifest.webmanifest","font.woff2","icon-180.png","icon-192.png","icon-512.png","app.aa2c379dc4.bin","pics.5e422791db.bin"];
+const NAME = 'subledger-1219ca4b39', FILES = ["./","load.js","manifest.webmanifest","font.woff2","icon-180.png","icon-192.png","icon-512.png","app.aa2c379dc4.bin","pics.5e422791db.bin"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then(async (c) => {
   for (const f of FILES) { const old = /\.bin$/.test(f) && await caches.match(f); if (old) await c.put(f, old); else await c.add(new Request(f, { cache: 'reload' })); }
 })));
